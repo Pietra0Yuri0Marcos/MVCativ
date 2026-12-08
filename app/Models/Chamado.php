@@ -11,7 +11,7 @@ class Chamado extends BaseModel{
     
     //Busca todos os chamados
     public function listarTodos(): array{
-        $sql = "SELECT c.id, c.titulo, c.descricao, c.status, c.criado_em, t.nome AS tecnico_nome
+        $sql = "SELECT c.id, c.titulo, c.descricao, c.prioridade, c.status, c.criado_em, t.nome AS tecnico_nome
         FROM chamados AS c
         LEFT JOIN tecnicos t ON c.tecnico_id = t.id
         ORDER BY c.id DESC";
@@ -45,5 +45,13 @@ class Chamado extends BaseModel{
         return $stmt->execute();
     }
 
+    public function listarPorStatus(string $status): array
+    {
+        $sql = "SELECT * FROM chamados WHERE status = :status";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 }
 ?>

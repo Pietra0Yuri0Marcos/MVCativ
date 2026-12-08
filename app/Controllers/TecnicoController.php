@@ -10,6 +10,11 @@ class TecnicoController{
 public function index(): void {
     echo "<h2>LogiTech Sistemas - Listagem de Tecnicos </h2>";
     echo "<p> Rota padrão adicionada com sucesso</p>";
+    echo "<ul>";
+    echo "<li>Jorge</li>";
+    echo "<li>Platini</li>";
+    echo "<li>Carlos</li>";
+    echo "</ul>";
 }
 
 public function perfil(string $id = '0'): void{

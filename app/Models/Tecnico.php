@@ -36,28 +36,4 @@ class Tecnico extends BaseModel
 
         return $stmt->execute();
     }
-
-    //Criar tecnico
-    public function atualizar(string $id, string $titulo, string $descricao, string $prioridade, string $status): bool
-    {
-        $sql = "UPDATE tecnicos SET titulo = :titulo, descricao = :descricao, prioridade = :prioridade, status = :status WHERE id = :id";
-
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-        $stmt->bindParam(':titulo', $titulo, PDO::PARAM_STR);
-        $stmt->bindParam(':descricao', $descricao, PDO::PARAM_STR);
-        $stmt->bindParam(':prioridade', $prioridade, PDO::PARAM_STR);
-        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
-
-        return $stmt->execute();
-    }
-
-    public function exluir(int $id)
-    {
-        $sql = "DELETE FROM tecnicos WHERE id = :id";
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-
-        return $stmt->execute();
-    }
 }

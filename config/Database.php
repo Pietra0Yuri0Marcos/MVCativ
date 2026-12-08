@@ -8,8 +8,8 @@ use PDOException;
 
 class Database{
     private static ?PDO $conexao = null;
-    private const HOST = '192.168.10.39';
-    private const DB_NAME = 'logitech_db';
+    private const HOST = '192.168.10.38';
+    private const DB_NAME = 'logitech';
     private const USER = 'logitech';
     private const PASS = 'logitech';
 

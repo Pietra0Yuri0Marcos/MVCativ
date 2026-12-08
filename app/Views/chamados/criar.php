@@ -6,15 +6,10 @@
     <title>Novo chamado</title>
 </head>
 <body>
-    <?php if(!empty($erros)): ?>
-        <ul style="color: red;">
-            <?php foreach($erros as $erro): ?>
-                <li><?= htmlspecialchars($erro) ?></li>
-            <?php endforeach; ?>
-        </ul>
-        <?php endif; ?>
+    <?php require __DIR__ . '/../partials/alertas.php'; ?>
 
         <form action="?url=chamado/salvar" method="post">
+            <?= \App\Views\View::csrfField() ?>
             <label for="titulo">Título: </label><br>
         <input type="text" name="titulo" id="titulo" value="<?= htmlspecialchars(($dadosAntigos['titulo'] ?? '')) ?>"><br><br>
         <label for="prioridade">Prioridade</label>

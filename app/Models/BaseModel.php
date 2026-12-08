@@ -24,7 +24,7 @@ abstract class BaseModel{
         $resultado = $stmt->fetch();
         return $resultado ?: null;
     }
-        public function exluir(int $id){
+        public function excluir(int $id){
         $sql = "DELETE FROM {$this->tabela} WHERE id = :id";
         $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':id',$id,PDO::PARAM_INT);
